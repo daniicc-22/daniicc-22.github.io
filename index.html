@@ -28,7 +28,7 @@ nav .wrap{display:flex;gap:4px;align-items:center;padding:8px max(5vw,16px);over
 nav .me{font-weight:800;margin-right:auto;white-space:nowrap;padding-right:12px}
 nav a{text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap;font-size:15px;min-height:44px;display:flex;align-items:center}
 nav .me,nav a{flex:none}
-   nav a:hover,nav a:focus-visible{background:#ffffff1a}
+nav a:hover,nav a:focus-visible{background:#ffffff1a}
 .hero{background:var(--deep);color:var(--deepInk)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .id{display:flex;flex-direction:column;gap:18px}
@@ -85,6 +85,17 @@ details summary{cursor:pointer;font-weight:700;color:var(--accent);min-height:44
 .list .d{color:var(--muted);font-size:14px;white-space:nowrap}
 .list .k{font-size:13px;padding:2px 9px;border-radius:999px;background:var(--soft);white-space:nowrap}
 .list .org{color:var(--muted);font-size:14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.gal button{font:inherit;color:inherit;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:border-color .2s}
+.gal button:hover{border-color:var(--accent)}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--soft);border-radius:8px;display:block}
+.gal strong{font-size:15px;line-height:1.3}.gal span{font-size:13.5px;color:var(--muted)}
+dialog{border:0;border-radius:14px;padding:0;max-width:min(1100px,94vw);background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:#000000b0}
+dialog img{display:block;max-width:100%;max-height:78vh;margin:0 auto}
+.dbar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;flex-wrap:wrap}
+.dbar div{display:flex;gap:6px}
+.dbar button{font:inherit;min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
 .refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 footer{background:var(--deep);color:var(--deepInk)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
@@ -98,7 +109,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <body>
 <nav aria-label="Secciones"><div class="wrap">
 <span class="me">Daniel Cabrera</span>
-<a href="#habilidades">Habilidades</a><a href="#experiencia">Experiencia</a><a href="#proyectos">Proyectos</a><a href="#formacion">Formación</a><a href="#cursos">Cursos</a><a href="#contacto">Contacto</a>
+<a href="#habilidades">Habilidades</a><a href="#experiencia">Experiencia</a><a href="#proyectos">Proyectos</a><a href="#formacion">Formación</a><a href="#cursos">Cursos</a><a href="#anexos">Anexos</a><a href="#contacto">Contacto</a>
 </div></nav>
 
 <header class="hero band"><div class="wrap">
@@ -163,6 +174,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <ul class="list" id="cursosList"></ul>
 </div></section>
 
+
+
+<section class="band" id="anexos" style="padding-top:0"><div class="wrap">
+<h2>Anexos</h2>
+<p class="lead">Certificados y diplomas. Toca uno para verlo en grande. Por seguridad, el número de documento aparece oculto.</p>
+<div class="gal" id="gal"></div>
+</div></section>
+<dialog id="dlg" aria-label="Certificado"><div class="dbar"><strong id="dlgT"></strong><div><button type="button" id="prev" aria-label="Anterior">‹</button><button type="button" id="next" aria-label="Siguiente">›</button><button type="button" id="close">Cerrar</button></div></div><img id="dlgI" alt=""></dialog>
+
 <section class="band" id="referencias" style="padding-top:0"><div class="wrap">
 <h2>Referencias</h2>
 <p class="lead">Teléfonos disponibles a solicitud.</p>
@@ -225,6 +245,26 @@ function drawC(){fl.innerHTML=Object.entries(kinds).map(([k,v])=>`<button type="
  ul.innerHTML=cursos.filter(c=>f==='all'||c[3]===f).map(c=>`<li><span class="d">${c[0]}</span><div><strong>${c[1]}</strong><div class="org">${c[2]}</div></div><span class="k">${c[3]==='cert'?'Certificado':'Evento'}</span></li>`).join('');}
 fl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){f=b.dataset.k;drawC()}});drawC();
 
+
+const anexos=[
+ ['01-ciberseguridad-cisco','Introducción a la Ciberseguridad','Cisco Networking Academy · nov. 2026'],
+ ['02-impacto-maker','Curso ImpActo Maker: IA generativa (20 h)','Estrategia País y AtlanttiCO · nov. 2026'],
+ ['03-seminario-filosofia','Seminario «Filosofía, Moral y Política»','Universidad CESMAG · may. 2026'],
+ ['04-safaris-tech-2026','4.º Congreso Safaris Tech International','Universidad CESMAG · abr. 2026'],
+ ['05-safaris-tech-2025','3.er Congreso Safaris Tech International','Universidad CESMAG · abr. 2025'],
+ ['06-exabre-2023','EXABRE: proyecto basado en retos','Universidad CESMAG · nov. 2023'],
+ ['07-ceia-2023','Congreso CEIA-I de Electrónica e Informática','Universidad CESMAG · oct. 2023'],
+ ['08-diploma-bachiller','Diploma de Bachiller Académico','Escuela Normal Superior de Pasto · dic. 2021']
+];
+const gal=document.getElementById('gal'),dlg=document.getElementById('dlg'),dI=document.getElementById('dlgI'),dT=document.getElementById('dlgT');let cur=0;
+gal.innerHTML=anexos.map((a,i)=>`<button type="button" data-i="${i}"><img src="anexos/${a[0]}-min.jpg" alt="${a[1]}" loading="lazy"><strong>${a[1]}</strong><span>${a[2]}</span></button>`).join('');
+function show(i){cur=(i+anexos.length)%anexos.length;const a=anexos[cur];dI.src='anexos/'+a[0]+'.jpg';dI.alt=a[1];dT.textContent=a[1];if(!dlg.open)dlg.showModal()}
+gal.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+document.getElementById('prev').addEventListener('click',()=>show(cur-1));
+document.getElementById('next').addEventListener('click',()=>show(cur+1));
+document.getElementById('close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
 const toast=document.getElementById('toast');let tt;
 function say(t){toast.textContent=t;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2200)}
 async function copy(){try{await navigator.clipboard.writeText('daniicc2933@gmail.com');say('Correo copiado')}catch(e){say('Correo: daniicc2933@gmail.com')}}
