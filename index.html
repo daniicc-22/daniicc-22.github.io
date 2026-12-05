@@ -257,8 +257,11 @@ const anexos=[
  ['08-diploma-bachiller','Diploma de Bachiller Académico','Escuela Normal Superior de Pasto · dic. 2021']
 ];
 const gal=document.getElementById('gal'),dlg=document.getElementById('dlg'),dI=document.getElementById('dlgI'),dT=document.getElementById('dlgT');let cur=0;
-gal.innerHTML=anexos.map((a,i)=>`<button type="button" data-i="${i}"><img src="anexos/${a[0]}-min.jpg" alt="${a[1]}" loading="lazy"><strong>${a[1]}</strong><span>${a[2]}</span></button>`).join('');
-function show(i){cur=(i+anexos.length)%anexos.length;const a=anexos[cur];dI.src='anexos/'+a[0]+'.jpg';dI.alt=a[1];dT.textContent=a[1];if(!dlg.open)dlg.showModal()}
+gal.innerHTML=anexos.map((a,i)=>`<button type="button" data-i="${i}"><img src="${a[0]}-min.jpg" data-alt="${a[0]}.jpg" alt="${a[1]}" loading="lazy"><strong>${a[1]}</strong><span>${a[2]}</span></button>`).join('');
+function swap(img){if(img.dataset.tried)return;img.dataset.tried='1';img.src=img.dataset.alt}
+gal.querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>swap(im)));
+dI.addEventListener('error',()=>swap(dI));
+function show(i){cur=(i+anexos.length)%anexos.length;const a=anexos[cur];dI.dataset.alt=a[0]+'-min.jpg';dI.dataset.tried='';dI.src=a[0]+'.jpg';dI.alt=a[1];dT.textContent=a[1];if(!dlg.open)dlg.showModal()}
 gal.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
 document.getElementById('prev').addEventListener('click',()=>show(cur-1));
 document.getElementById('next').addEventListener('click',()=>show(cur+1));
